@@ -165,6 +165,22 @@ wallet-trades call plus one OHLCV call per distinct pool (usually under
 10); the Analyst plan is 500 RPM. If CoinGecko answers 429, `/api/report`
 answers 429 and the UI tells the user to wait a minute.
 
+## Agent check (AI Agents track)
+
+An AI agent can call SlipTrace before it trades:
+
+```bash
+node scripts/agent-check.mjs <poolAddress> [maxTrades]
+```
+
+Keyless. It reads live pool trades + minute OHLCV from GeckoTerminal
+(CoinGecko onchain data), prices recent fills against the market price,
+and returns one JSON verdict: grade, hidden cost in USD, the slippage
+cap to set, and an action (`proceed`, `proceed_with_cap`, or
+`avoid_or_split_order`), with matching exit codes. See `AGENT.md`.
+Verified live on the BONK pool on 2026-12-15: 25 trades, $2,272.64
+volume, $1.63 hidden cost, 7.15 bps, grade A, cap 10 bps.
+
 ## Setup
 
 Requirements: Node 20+ and Python 3. The live scripts use the registered
